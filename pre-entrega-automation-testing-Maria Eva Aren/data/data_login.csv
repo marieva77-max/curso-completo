@@ -1,0 +1,7 @@
+username,password,login_example
+standard_user,secret_sauce,True
+locked_out_user,secret_sauce,False
+usuario_malo,password_malo,False
+#formato separado x coma el csv
+
+

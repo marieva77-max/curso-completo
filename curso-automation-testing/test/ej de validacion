@@ -1,0 +1,47 @@
+
+#valida sistema de login
+#usuario y password
+#credenciales = correctas
+
+import pytest
+
+"""def login(usuario , password , usuario_correcto):  #esta func retorna 1 T o F del usuario, es correcto o no
+    return usuario == usuario_correcto ["nombre"] and password == usuario_correcto ["password"]
+
+@pytest.mark.parametrize{    #con esto le paso datos V y F q quiero q evalúe
+    "usuario, password, esperado", [
+        ("pepito", "123", False),  #paso datos F
+        ("Maria", "12345", Truee),  #paso datos V
+        ("", "123")    #paso datos F
+    ]
+}
+def test_login(usuario, password, esperado, usuario_correcto):
+    resultado = login(usuario, password, usuario_correcto)
+    assert resultado == esperado"""
+
+#ejemplo
+#sistema de envio de email
+#necesito destinatario correcto: marieva77@gmail.com
+
+def enviar_email( destinatario ):
+    if '@' not in destinatario:
+        return False
+    return True
+
+@pytest.fixture
+def email_send():
+    return enviar_email
+
+#casos de prueba
+@pytest.mark.parametrize(
+    "correo, esperado",[  #dentro de esta lista van todos los casos de prueba
+      ("usuario@gmail.com", True),
+      ("empresa@empresa.com", True),
+      ("correo_invalido", False)
+    ]
+)
+
+def test_envio_de_email(correo , esperado , email_send)
+    resultado = email_send(correo)
+    assert resultado == esperado
+

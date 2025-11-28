@@ -1,0 +1,47 @@
+
+def Sumar(a, b):
+    return a + b
+
+def Restar(a, b):
+    return a - b
+
+def Multiplicar(a, b):
+    return a * b
+
+def Dividir(a, b):
+    if b == 0:
+        raise ZeroDivisionError("No se puede dividir por cero.")
+    return a / b
+
+def main():
+    print("=== Calculadora Lineal ===")
+    print("Operaciones disponibles: ")
+    print("1. Sumar")
+    print("2. Restar")
+    print("3. Multiplicar")
+    print("4. Dividir")
+
+    try:
+        opcion = int(input("Elige una opción (1-4): "))
+        a = float(input("Ingresa el primer número: "))
+        b = float(input("Ingresa el segundo número: "))
+
+        if opcion == 1:
+            print(f"Resultado: {Sumar(a, b)}")
+        elif opcion == 2:
+            print(f"Resultado: {Restar(a, b)}")
+        elif opcion == 3:
+            print(f"Resultado: {Multiplicar(a, b)}")
+        elif opcion == 4:
+            print(f"Resultado: {Dividir(a, b)}")
+        else:
+            print("Opción inválida. Debe ser 1, 2, 3 o 4.")
+
+    except ValueError:
+        print("Error: Debes ingresar un número válido.")
+    except ZeroDivisionError as e:
+        print(f"Error: {e}")
+
+if __name__ == "__main__":
+    main()
+

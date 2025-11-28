@@ -1,0 +1,73 @@
+#Clase 2
+
+#actividad 1
+
+nombre = "Graciela"
+edad = 79
+profesion = "abogada"
+
+#Entrada y salida de datos
+
+input ("ingresa tu nombre:")
+input ("ingresa tu edad:")
+input ("ingresa tu profesión:")
+
+print(nombre) 
+print(edad)
+print(profesion)
+
+
+#actividad 2
+
+for i in range(1, 11): 
+    print(i)
+
+for i in range(0,11,2):
+    print(i)
+
+
+
+#Clase 3
+
+# Calculadora Lineal con 4 funciones
+
+def sumar(a , b):
+    return a + b
+
+def restar(a , b):
+    return a - b
+
+def dividir(a , b):
+    return a // b   
+
+def multiplicar(a , b):
+    return a * b
+
+def calculadora_simple(operacion , a , b):
+    try:
+        a = int(a)
+        b = int(b)
+
+        if operacion == 'sumar':
+            return sumar(a,b)
+        elif operacion == 'restar':
+            return restar(a,b)
+        elif operacion == 'dividir':
+            return dividir(a,b)
+        elif operacion == 'multiplicar':
+            return multiplicar(a,b)
+        else:
+            return KeyError('opracion no valida')
+        
+    except ZeroDivisionError:
+        return 'Error: no se puede dividir por cero'
+    except ValueError:
+        return 'Error: los valores deben ser numericos'
+    
+    print(calculadora_simple('sumar',1,1)) # 2
+    print(calculadora_simple('restar',1,1)) # 0
+    print(calculadora_simple('dividir',1,0)) # error cero
+    print(calculadora_simple('dividir','R',4)) # error value
+    print(calculadora_simple('multiplicar',2,5)) #10
+    print(calculadora_simple('potencia',3,4)) #error keyerror
+    
